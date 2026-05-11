@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { Sidebar } from "@/components/sidebar/Sidebar";
 import { ChatArea } from "@/components/chat/ChatArea";
 import { useChatStore } from "@/lib/store";
