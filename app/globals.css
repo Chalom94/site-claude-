@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --background: #0a0a0b;
+  --surface: #111113;
+  --card: #1a1a1f;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #7c5cbf;
+  --primary-light: #9b7de8;
+  --primary-dark: #5b3fa0;
+  --text-primary: #f0f0f5;
+  --text-secondary: #8b8b9a;
+  --text-muted: #555566;
+  --code-bg: #1e1e2e;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-track: transparent;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Glassmorphism utilities */
+@layer utilities {
+  .glass {
+    background: rgba(17, 17, 19, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card {
+    background: rgba(26, 26, 31, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #9b7de8 0%, #7c5cbf 50%, #5b3fa0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-user-bubble {
+    background: linear-gradient(135deg, #7c5cbf 0%, #5b3fa0 100%);
+  }
+
+  .sidebar-border {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .focus-ring {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.5);
+  }
+
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .input-area {
+    background: rgba(26, 26, 31, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-area:focus-within {
+    border-color: rgba(124, 92, 191, 0.5);
+    box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.1), 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .suggestion-card {
+    background: rgba(26, 26, 31, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: all 0.2s ease;
+  }
+
+  .suggestion-card:hover {
+    background: rgba(26, 26, 31, 0.95);
+    border-color: rgba(124, 92, 191, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(124, 92, 191, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+/* Prose styles for markdown */
+.prose-dark {
+  color: var(--text-primary);
+}
+
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3,
+.prose-dark h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+.prose-dark h1 { font-size: 1.5rem; }
+.prose-dark h2 { font-size: 1.25rem; }
+.prose-dark h3 { font-size: 1.1rem; }
+
+.prose-dark p {
+  line-height: 1.75;
+  margin-bottom: 0.75em;
+}
+
+.prose-dark ul,
+.prose-dark ol {
+  margin: 0.5em 0 0.75em 1.5em;
+}
+
+.prose-dark li {
+  line-height: 1.7;
+  margin-bottom: 0.25em;
+}
+
+.prose-dark strong {
+  color: #d0d0e0;
+  font-weight: 600;
+}
+
+.prose-dark em {
+  color: #b0b0c5;
+  font-style: italic;
+}
+
+.prose-dark code:not(pre code) {
+  background: rgba(124, 92, 191, 0.15);
+  color: #c5b3f0;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  border: 1px solid rgba(124, 92, 191, 0.2);
+}
+
+.prose-dark pre {
+  margin: 1em 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.prose-dark blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1em;
+  margin: 0.75em 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.prose-dark hr {
+  border-color: rgba(255, 255, 255, 0.08);
+  margin: 1.5em 0;
+}
+
+.prose-dark table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.prose-dark th,
+.prose-dark td {
+  padding: 0.5em 0.75em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.prose-dark th {
+  background: rgba(124, 92, 191, 0.1);
+  font-weight: 600;
+}
+
+.prose-dark a {
+  color: var(--primary-light);
+  text-decoration: underline;
+  text-decoration-color: rgba(155, 125, 232, 0.4);
+  transition: color 0.2s ease;
+}
+
+.prose-dark a:hover {
+  color: #b59ff5;
+}
+
+/* Typing indicator animation */
+.typing-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulseDot {
+  0%, 80%, 100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Cursor blink for streaming */
+.streaming-cursor::after {
+  content: '▋';
+  display: inline-block;
+  color: var(--primary-light);
+  animation: blink 0.7s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Selection color */
+::selection {
+  background: rgba(124, 92, 191, 0.3);
+  color: #f0f0f5;
+}
